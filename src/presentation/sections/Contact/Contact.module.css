@@ -1,0 +1,237 @@
+.layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* ---------- Info column ---------- */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.infoList {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  transition:
+    border-color var(--t-fast),
+    background-color var(--t-fast);
+}
+
+a.infoItem:hover {
+  border-color: rgba(60, 254, 191, 0.35);
+  background: var(--c-surface-hover);
+}
+
+.infoIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(60, 254, 191, 0.1);
+  color: var(--c-mint);
+}
+
+.infoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+  min-width: 0;
+}
+.infoText small {
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+}
+.infoText strong {
+  font-weight: 500;
+  font-size: var(--fs-md);
+  overflow-wrap: anywhere;
+}
+
+.whatsapp {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--r-md);
+  background: linear-gradient(120deg, #128c4a, #25d366);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 16px 36px -16px rgba(37, 211, 102, 0.6);
+  transition: transform var(--t-med) var(--ease-out);
+}
+.whatsapp span {
+  flex: 1;
+}
+.whatsapp:hover {
+  transform: translateY(-3px);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--c-border);
+  color: var(--c-text-muted);
+  transition:
+    color var(--t-fast),
+    border-color var(--t-fast),
+    transform var(--t-med) var(--ease-out),
+    background-color var(--t-fast);
+}
+.socials a:hover {
+  color: var(--c-on-brand);
+  background: var(--c-mint);
+  border-color: var(--c-mint);
+  transform: translateY(-3px);
+}
+
+/* ---------- Form ---------- */
+.formWrap {
+  display: flex;
+}
+
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-border);
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(60, 254, 191, 0.08), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  box-shadow: var(--shadow-card);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.field label {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--c-text);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--c-border);
+  background: rgba(4, 13, 23, 0.6);
+  color: var(--c-text);
+  font-size: var(--fs-sm);
+  transition:
+    border-color var(--t-fast),
+    box-shadow var(--t-fast),
+    background-color var(--t-fast);
+  appearance: none;
+}
+
+:global(html[dir='rtl']) .field input[dir='ltr'] {
+  text-align: right;
+}
+
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2394a8b6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 1rem center;
+  padding-inline-end: 2.5rem;
+}
+:global(html[dir='ltr']) .field select {
+  background-position: right 1rem center;
+}
+
+.field select option {
+  background: var(--c-bg-elev);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.7;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--c-text-dim);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--c-mint);
+  background: rgba(4, 13, 23, 0.85);
+  box-shadow: 0 0 0 4px rgba(60, 254, 191, 0.12);
+}
+
+.invalid input,
+.invalid textarea {
+  border-color: #ff6b81;
+}
+
+.error {
+  color: #ff8a9b;
+  font-size: var(--fs-xs);
+}
+
+.note {
+  text-align: center;
+  color: var(--c-text-dim);
+  font-size: var(--fs-xs);
+}
+
+.success {
+  color: var(--c-mint);
+}
+
+@media (max-width: 920px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .formWrap {
+    order: -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

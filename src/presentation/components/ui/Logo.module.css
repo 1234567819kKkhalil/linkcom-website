@@ -1,0 +1,23 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgba(60, 254, 191, 0.25));
+  transition: transform var(--t-med) var(--ease-out);
+}
+
+.logo:hover .icon {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+.wordmark {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}

@@ -1,0 +1,93 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: var(--r-full);
+  font-weight: 500;
+  white-space: nowrap;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform var(--t-med) var(--ease-out),
+    box-shadow var(--t-med) var(--ease-out),
+    background-color var(--t-med),
+    border-color var(--t-med),
+    color var(--t-med);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.sm {
+  padding: 0.55rem 1.1rem;
+  font-size: var(--fs-sm);
+}
+.md {
+  padding: 0.8rem 1.5rem;
+  font-size: var(--fs-sm);
+}
+.lg {
+  padding: 1rem 2rem;
+  font-size: var(--fs-md);
+}
+
+.full {
+  width: 100%;
+}
+
+.icon {
+  transition: transform var(--t-med) var(--ease-out);
+}
+
+/* Primary — brand gradient with a sweeping shine */
+.primary {
+  background: var(--g-brand);
+  color: var(--c-on-brand);
+  font-weight: 600;
+  box-shadow: 0 10px 30px -10px rgba(60, 254, 191, 0.55);
+}
+.primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease-out);
+}
+.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -12px rgba(60, 254, 191, 0.7);
+}
+.primary:hover::after {
+  transform: translateX(120%);
+}
+
+/* Ghost — glass */
+.ghost {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--c-border);
+  color: var(--c-text);
+  backdrop-filter: blur(10px);
+}
+.ghost:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(60, 254, 191, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Outline */
+.outline {
+  border: 1px solid rgba(60, 254, 191, 0.45);
+  color: var(--c-mint);
+}
+.outline:hover {
+  background: rgba(60, 254, 191, 0.1);
+}
+
+.btn:hover .icon {
+  transform: translateX(calc(4px * var(--dir-flip, 1))) scaleX(var(--dir-flip, 1));
+}

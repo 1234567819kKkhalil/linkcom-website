@@ -1,0 +1,224 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin: -1.5rem auto 2.5rem;
+  padding: 0.35rem;
+  border-radius: var(--r-full);
+  border: 1px solid var(--c-border);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--r-full);
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+  transition:
+    color var(--t-fast),
+    background-color var(--t-fast);
+}
+
+.filter:hover {
+  color: var(--c-text);
+}
+
+.active {
+  background: var(--c-mint);
+  color: var(--c-on-brand);
+  font-weight: 500;
+}
+
+.active:hover {
+  color: var(--c-on-brand);
+}
+
+.count {
+  min-width: 22px;
+  padding: 0 0.4rem;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.7rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.active .count {
+  background: rgba(3, 37, 31, 0.15);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.cell {
+  display: flex;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: start;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+  overflow: hidden;
+  transition:
+    transform var(--t-med) var(--ease-out),
+    border-color var(--t-med),
+    box-shadow var(--t-med);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(60, 254, 191, 0.35);
+  box-shadow: 0 30px 60px -30px rgba(60, 254, 191, 0.35);
+}
+
+.media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+}
+
+.card:hover .photo img {
+  transform: scale(1.06);
+}
+
+.media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(4, 13, 23, 0.75) 100%);
+  transition: background-color var(--t-med);
+}
+
+.card:hover .media::after {
+  background-color: rgba(4, 13, 23, 0.35);
+}
+
+.type {
+  position: absolute;
+  z-index: 1;
+  top: 0.9rem;
+  inset-inline-start: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--r-full);
+  background: rgba(4, 13, 23, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: var(--fs-xs);
+}
+
+.view {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--r-full);
+  background: var(--c-mint);
+  color: var(--c-on-brand);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  opacity: 0;
+  transform: translate(-50%, -30%);
+  transition:
+    opacity var(--t-med),
+    transform var(--t-med) var(--ease-out);
+}
+
+.card:hover .view,
+.card:focus-visible .view {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+  padding: 1.3rem 1.4rem 1.4rem;
+}
+
+.category {
+  color: var(--c-mint);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+.title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.summary {
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.9;
+}
+
+.techRow {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+}
+
+.techDot {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--c-border);
+}
+
+.empty {
+  text-align: center;
+  color: var(--c-text-muted);
+}
+
+@media (hover: none) {
+  .view {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .filters {
+    margin-top: -1rem;
+  }
+}

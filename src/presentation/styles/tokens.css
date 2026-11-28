@@ -1,0 +1,69 @@
+/* ==========================================================
+   Linkcom Design Tokens — derived from the brand logo
+   mint #3CFEBF → teal #1B8075 → navy #041F3D
+   ========================================================== */
+:root {
+  /* Brand */
+  --c-mint: #3cfebf;
+  --c-mint-soft: #34e0ae;
+  --c-teal: #1b8075;
+  --c-teal-deep: #0f5a57;
+  --c-navy: #041f3d;
+
+  /* Surfaces */
+  --c-bg: #040d17;
+  --c-bg-elev: #071624;
+  --c-bg-elev-2: #0a1d2f;
+  --c-surface: rgba(255, 255, 255, 0.035);
+  --c-surface-hover: rgba(255, 255, 255, 0.06);
+  --c-border: rgba(255, 255, 255, 0.08);
+  --c-border-strong: rgba(60, 254, 191, 0.35);
+
+  /* Text */
+  --c-text: #eef7f5;
+  --c-text-muted: #94a8b6;
+  --c-text-dim: #5f7686;
+  --c-on-brand: #03251f;
+
+  /* Gradients */
+  --g-brand: linear-gradient(135deg, #3cfebf 0%, #22b893 45%, #1b8075 100%);
+  --g-brand-text: linear-gradient(100deg, #3cfebf 0%, #7af7d2 40%, #23c79b 100%);
+  --g-border: linear-gradient(135deg, rgba(60, 254, 191, 0.55), rgba(27, 128, 117, 0.15) 40%, rgba(255, 255, 255, 0.04));
+  --g-glow: radial-gradient(closest-side, rgba(60, 254, 191, 0.28), transparent);
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --fs-xs: 0.72rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.875rem;
+  --fs-lg: 0.9875rem;
+  --fs-xl: clamp(1.02rem, 0.98rem + 0.2vw, 1.12rem);
+  --fs-2xl: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
+  --fs-hero: clamp(1.5rem, 1.15rem + 1.3vw, 2.25rem);
+
+  /* Spacing & layout */
+  --container: 1240px;
+  --gutter: clamp(1.15rem, 0.6rem + 2.4vw, 2.5rem);
+  --section-y: clamp(4.5rem, 3rem + 4.5vw, 7.5rem);
+  --header-h: 76px;
+
+  /* Radius */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-full: 999px;
+
+  /* Shadow */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 0 1px rgba(60, 254, 191, 0.25), 0 18px 50px -12px rgba(60, 254, 191, 0.35);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 180ms;
+  --t-med: 320ms;
+  --t-slow: 700ms;
+
+  color-scheme: dark;
+}

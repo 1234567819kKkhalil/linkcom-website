@@ -1,0 +1,43 @@
+.card {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my), rgba(60, 254, 191, 0.09), transparent 45%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--c-border);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform var(--t-med) var(--ease-out),
+    border-color var(--t-med),
+    box-shadow var(--t-med);
+}
+
+/* gradient border that lights up near the pointer */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(300px circle at var(--mx) var(--my), rgba(60, 254, 191, 0.7), transparent 60%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--t-med);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -30px rgba(60, 254, 191, 0.3);
+}
+
+.card:hover::before {
+  opacity: 1;
+}

@@ -1,0 +1,118 @@
+.footer {
+  position: relative;
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+  border-top: 1px solid var(--c-border);
+  background: #030a12;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  width: 800px;
+  height: 400px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(60, 254, 191, 0.12), transparent);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 2.5rem;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: clamp(3.5rem, 2.5rem + 3vw, 5rem) var(--gutter) 3rem;
+}
+
+.brand p {
+  margin-block: 1.4rem;
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.9;
+  max-width: 340px;
+}
+
+.socials {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--c-border);
+  color: var(--c-text-muted);
+  transition:
+    color var(--t-fast),
+    border-color var(--t-fast),
+    background-color var(--t-fast);
+}
+
+.socials a:hover {
+  color: var(--c-on-brand);
+  background: var(--c-mint);
+  border-color: var(--c-mint);
+}
+
+.col h3 {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}
+
+.col ul {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.col a,
+.col span {
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+  transition: color var(--t-fast);
+}
+
+.col a:hover {
+  color: var(--c-mint);
+}
+
+.contact li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.contact svg {
+  flex-shrink: 0;
+  color: var(--c-mint);
+}
+
+.bottom {
+  position: relative;
+  border-top: 1px solid var(--c-border);
+  padding: 1.4rem var(--gutter);
+  text-align: center;
+  color: var(--c-text-dim);
+  font-size: var(--fs-xs);
+}
+
+@media (max-width: 960px) {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+}
