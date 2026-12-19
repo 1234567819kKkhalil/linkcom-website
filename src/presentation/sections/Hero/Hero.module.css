@@ -201,7 +201,7 @@
   position: relative;
   aspect-ratio: 1;
   width: 100%;
-  max-width: 520px;
+  max-width: 440px;
   justify-self: center;
   display: grid;
   place-items: center;

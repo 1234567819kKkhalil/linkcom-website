@@ -9,6 +9,8 @@ html[dir='rtl'] {
 }
 
 html {
+  /* Base size: 14px — every rem-based size (type, spacing, buttons) scales from here. */
+  font-size: 87.5%;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 12px);
   -webkit-text-size-adjust: 100%;
