@@ -4,8 +4,8 @@
   position: relative;
   border-radius: var(--r-lg);
   background:
-    radial-gradient(420px circle at var(--mx) var(--my), rgba(60, 254, 191, 0.09), transparent 45%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+    radial-gradient(420px circle at var(--mx) var(--my), rgba(var(--c-brand-rgb), 0.09), transparent 45%),
+    var(--c-card);
   border: 1px solid var(--c-border);
   overflow: hidden;
   isolation: isolate;
@@ -23,7 +23,7 @@
   z-index: -1;
   padding: 1px;
   border-radius: inherit;
-  background: radial-gradient(300px circle at var(--mx) var(--my), rgba(60, 254, 191, 0.7), transparent 60%);
+  background: radial-gradient(300px circle at var(--mx) var(--my), rgba(var(--c-brand-rgb), 0.7), transparent 60%);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -35,7 +35,7 @@
 
 .card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 30px 60px -30px rgba(60, 254, 191, 0.3);
+  box-shadow: 0 30px 60px -30px rgba(var(--c-brand-rgb), 0.3);
 }
 
 .card:hover::before {

@@ -1,6 +1,7 @@
 import type { SiteContent } from '@/core/entities';
 import { photos } from './media';
 import { getProjects } from './projects';
+import { clientLogos, partnerLogos } from './logos';
 
 export const en: SiteContent = {
   locale: 'en',
@@ -27,6 +28,8 @@ export const en: SiteContent = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     whatsapp: 'Chat on WhatsApp',
+    themeToDark: 'Dark mode',
+    themeToLight: 'Light mode',
     skipToContent: 'Skip to content',
   },
   hero: {
@@ -39,16 +42,12 @@ export const en: SiteContent = {
     primaryCta: 'Discuss your project',
     secondaryCta: 'Explore services',
     stats: [
-      { value: 5, label: 'Integrated digital services' },
-      { value: 15, prefix: '+', label: 'Modern technologies' },
-      { value: 100, suffix: '%', label: 'Custom-built code' },
+      { value: 3000, suffix: '+', label: 'Projects delivered' },
+      { value: 2500, suffix: '+', label: 'Clients & success partners' },
+      { value: 60, prefix: '+', suffix: 'B', label: 'Lines of code' },
       { value: 24, suffix: '/7', label: 'Support & follow-up' },
     ],
-    badges: [
-      { icon: 'smartphone', title: 'Mobile apps', caption: 'iOS & Android' },
-      { icon: 'layers', title: 'ERP systems', caption: 'Unified operations' },
-      { icon: 'trending', title: 'Digital growth', caption: 'Results-driven' },
-    ],
+    image: { src: photos.hero, alt: 'Saudi entrepreneurs in a business meeting in a modern office' },
   },
   tech: {
     title: 'Powered by world-class technologies',
@@ -72,9 +71,11 @@ export const en: SiteContent = {
   },
   about: {
     eyebrow: 'About us',
-    title: 'We turn your ideas into digital products that grow with you',
+    title: 'We turn business needs into digital solutions',
     description:
       'Linkcom blends creativity with engineering. Our designers, developers and marketers act as a true partner — we understand the business first, build the right technical solution, and keep driving its success after launch.',
+    secondary: 'We build mobile apps, websites and ERP systems, and run your social media presence and marketing campaigns — all under one roof.',
+    quote: 'We understand the business first, then design, build and keep improving the solution.',
     highlights: [
       'Tailor-made solutions, never generic templates',
       'One integrated team: design, engineering, marketing',
@@ -82,7 +83,7 @@ export const en: SiteContent = {
       'Ongoing support and continuous improvement',
     ],
     foundedLabel: 'Founded',
-    image: { src: photos.office, alt: 'Team working in a modern office' },
+    image: { src: photos.about, alt: 'Saudi team in a meeting in a modern office' },
     pillars: [
       {
         icon: 'eye',
@@ -92,12 +93,14 @@ export const en: SiteContent = {
       {
         icon: 'target',
         title: 'Our mission',
-        description: 'Empower businesses to grow through smart, intuitive and scalable digital products.',
+        description: 'Empower companies and organisations to grow through smart, intuitive and scalable digital products, built to world-class standards and tied directly to their business goals.',
+        points: ['Solutions shaped around each client\'s need', 'Modern, scalable technology', 'An ongoing partnership after launch'],
       },
       {
         icon: 'heart',
         title: 'Our values',
-        description: 'Quality, punctuality, transparency and obsession with detail in every line of code and every pixel.',
+        description: 'Clear values we hold in every project, from the first meeting to the last line of code.',
+        points: ['Quality', 'On-time delivery', 'Transparency', 'Innovation', 'Attention to detail', 'Client first'],
       },
     ],
   },
@@ -163,11 +166,23 @@ export const en: SiteContent = {
       features: 'Key features',
       tech: 'Tech stack',
       visit: 'Visit website',
+      gallery: 'Screenshots',
+      about: 'About the project',
+      openImage: 'View image',
       downloadOn: 'Download on the',
       getItOn: 'GET IT ON',
       empty: 'No projects in this category yet.',
     },
     items: getProjects('en'),
+  },
+  clients: {
+    eyebrow: 'Our clients',
+    title: 'Companies and organisations that trust Linkcom',
+    items: clientLogos,
+  },
+  partners: {
+    title: 'Our partners',
+    items: partnerLogos,
   },
   process: {
     eyebrow: 'How we work',
@@ -222,7 +237,7 @@ export const en: SiteContent = {
       name: 'Full name',
       namePlaceholder: 'Your name',
       phone: 'Mobile number',
-      phonePlaceholder: '+970 5X XXX XXXX',
+      phonePlaceholder: '+966 5X XXX XXXX',
       service: 'Service needed',
       servicePlaceholder: 'Select a service',
       message: 'Project details',

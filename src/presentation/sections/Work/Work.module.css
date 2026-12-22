@@ -8,7 +8,7 @@
   padding: 0.35rem;
   border-radius: var(--r-full);
   border: 1px solid var(--c-border);
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--c-tint-1);
 }
 
 .filter {
@@ -29,7 +29,7 @@
 }
 
 .active {
-  background: var(--c-mint);
+  background: var(--c-brand);
   color: var(--c-on-brand);
   font-weight: 500;
 }
@@ -42,7 +42,7 @@
   min-width: 22px;
   padding: 0 0.4rem;
   border-radius: var(--r-full);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--c-tint-3);
   font-size: 0.7rem;
   line-height: 1.7;
   text-align: center;
@@ -69,7 +69,7 @@
   text-align: start;
   border-radius: var(--r-lg);
   border: 1px solid var(--c-border);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+  background: var(--c-card);
   overflow: hidden;
   transition:
     transform var(--t-med) var(--ease-out),
@@ -79,8 +79,8 @@
 
 .card:hover {
   transform: translateY(-6px);
-  border-color: rgba(60, 254, 191, 0.35);
-  box-shadow: 0 30px 60px -30px rgba(60, 254, 191, 0.35);
+  border-color: rgba(var(--c-brand-rgb), 0.35);
+  box-shadow: 0 30px 60px -30px rgba(var(--c-brand-rgb), 0.35);
 }
 
 .media {
@@ -137,7 +137,7 @@
   gap: 0.45rem;
   padding: 0.55rem 1.1rem;
   border-radius: var(--r-full);
-  background: var(--c-mint);
+  background: var(--c-brand);
   color: var(--c-on-brand);
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -163,7 +163,7 @@
 }
 
 .category {
-  color: var(--c-mint);
+  color: var(--c-accent);
   font-size: var(--fs-xs);
   font-weight: 500;
 }
@@ -193,7 +193,7 @@
   width: 30px;
   height: 30px;
   border-radius: 9px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--c-tint-2);
   border: 1px solid var(--c-border);
 }
 

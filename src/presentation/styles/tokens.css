@@ -1,35 +1,20 @@
 /* ==========================================================
    Linkcom Design Tokens — derived from the brand logo
    mint #3CFEBF → teal #1B8075 → navy #041F3D
+
+   Two themes share one set of variable names:
+   - [data-theme='light'] (default, set on <html>)
+   - [data-theme='dark']  (toggle, or scoped to a section such as the hero/footer)
+   Components only ever use the variables, never raw colours.
    ========================================================== */
 :root {
-  /* Brand */
+  /* Brand — identical in both themes */
   --c-mint: #3cfebf;
   --c-mint-soft: #34e0ae;
   --c-teal: #1b8075;
   --c-teal-deep: #0f5a57;
   --c-navy: #041f3d;
-
-  /* Surfaces */
-  --c-bg: #040d17;
-  --c-bg-elev: #071624;
-  --c-bg-elev-2: #0a1d2f;
-  --c-surface: rgba(255, 255, 255, 0.035);
-  --c-surface-hover: rgba(255, 255, 255, 0.06);
-  --c-border: rgba(255, 255, 255, 0.08);
-  --c-border-strong: rgba(60, 254, 191, 0.35);
-
-  /* Text */
-  --c-text: #eef7f5;
-  --c-text-muted: #94a8b6;
-  --c-text-dim: #5f7686;
-  --c-on-brand: #03251f;
-
-  /* Gradients */
-  --g-brand: linear-gradient(135deg, #3cfebf 0%, #22b893 45%, #1b8075 100%);
-  --g-brand-text: linear-gradient(100deg, #3cfebf 0%, #7af7d2 40%, #23c79b 100%);
-  --g-border: linear-gradient(135deg, rgba(60, 254, 191, 0.55), rgba(27, 128, 117, 0.15) 40%, rgba(255, 255, 255, 0.04));
-  --g-glow: radial-gradient(closest-side, rgba(60, 254, 191, 0.28), transparent);
+  --c-brand-dark: #072f46; /* main brand colour (from the client's swatch) */
 
   /* Typography */
   --font-sans: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
@@ -54,16 +39,104 @@
   --r-xl: 32px;
   --r-full: 999px;
 
-  /* Shadow */
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 50px -20px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 0 1px rgba(60, 254, 191, 0.25), 0 18px 50px -12px rgba(60, 254, 191, 0.35);
-
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --t-fast: 180ms;
   --t-med: 320ms;
   --t-slow: 700ms;
+}
 
+/* ---------------- Dark ---------------- */
+:root,
+[data-theme='dark'] {
   color-scheme: dark;
+
+  --c-bg: #040d17;
+  --c-bg-elev: #071624;
+  --c-bg-elev-2: #0a1d2f;
+  --c-surface: rgba(255, 255, 255, 0.035);
+  --c-surface-hover: rgba(255, 255, 255, 0.06);
+  --c-card: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  --c-card-solid: #081826;
+  --c-border: rgba(255, 255, 255, 0.08);
+  --c-border-strong: rgba(60, 254, 191, 0.35);
+
+  --c-text: #eef7f5;
+  --c-text-muted: #94a8b6;
+  --c-text-dim: #5f7686;
+  --c-accent: #3cfebf;
+
+  /* Brand fills (buttons, active states, icon boxes) on dark surfaces */
+  --c-brand: #14967d;
+  --c-brand-rgb: 20, 150, 125;
+  --c-on-brand: #ffffff;
+  --g-brand: linear-gradient(135deg, #0e6b66 0%, #14967d 100%);
+
+  --c-tint-1: rgba(255, 255, 255, 0.025);
+  --c-tint-2: rgba(255, 255, 255, 0.05);
+  --c-tint-3: rgba(255, 255, 255, 0.08);
+  --c-tint-4: rgba(255, 255, 255, 0.14);
+  --c-grid-line: rgba(255, 255, 255, 0.045);
+
+  --c-glass: rgba(4, 13, 23, 0.72);
+  --c-drawer: rgba(4, 13, 23, 0.97);
+  --c-input: rgba(4, 13, 23, 0.6);
+  --c-input-focus: rgba(4, 13, 23, 0.85);
+  --c-section-glow: rgba(27, 128, 117, 0.12);
+
+  --g-brand-text: linear-gradient(100deg, #3cfebf 0%, #7af7d2 40%, #23c79b 100%);
+  --g-glow: radial-gradient(closest-side, rgba(60, 254, 191, 0.28), transparent);
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+
+  /* Which logo variant to show on this surface */
+  --show-on-dark: block;
+  --show-on-light: none;
+}
+
+/* ---------------- Light (default) ---------------- */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --c-bg: #f5f8f8;
+  --c-bg-elev: #ffffff;
+  --c-bg-elev-2: #eaf3f1;
+  --c-surface: #ffffff;
+  --c-surface-hover: #f1f8f6;
+  --c-card: #ffffff;
+  --c-card-solid: #ffffff;
+  --c-border: rgba(4, 31, 61, 0.1);
+  --c-border-strong: rgba(7, 47, 70, 0.28);
+
+  --c-text: #0b1f33;
+  --c-text-muted: #4d6273;
+  --c-text-dim: #7d8f9c;
+  --c-accent: #0b5f63;
+
+  /* Brand fills (buttons, active states, icon boxes) on light surfaces */
+  --c-brand: #072f46;
+  --c-brand-rgb: 7, 47, 70;
+  --c-on-brand: #ffffff;
+  --g-brand: linear-gradient(135deg, #072f46 0%, #0b4f4c 60%, #12806f 100%);
+
+  --c-tint-1: rgba(4, 31, 61, 0.025);
+  --c-tint-2: rgba(4, 31, 61, 0.04);
+  --c-tint-3: rgba(4, 31, 61, 0.07);
+  --c-tint-4: rgba(4, 31, 61, 0.12);
+  --c-grid-line: rgba(4, 31, 61, 0.05);
+
+  --c-glass: rgba(255, 255, 255, 0.82);
+  --c-drawer: rgba(255, 255, 255, 0.98);
+  --c-input: #f4f8f8;
+  --c-input-focus: #ffffff;
+  --c-section-glow: rgba(7, 47, 70, 0.06);
+
+  --g-brand-text: linear-gradient(100deg, #072f46 0%, #0b5f63 55%, #12806f 100%);
+  --g-glow: radial-gradient(closest-side, rgba(7, 47, 70, 0.18), transparent);
+
+  --shadow-card: 0 1px 2px rgba(4, 31, 61, 0.04), 0 18px 40px -24px rgba(4, 31, 61, 0.22);
+
+  --show-on-dark: none;
+  --show-on-light: block;
 }

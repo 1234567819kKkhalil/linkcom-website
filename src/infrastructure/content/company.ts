@@ -6,19 +6,16 @@ import type { CompanyProfile } from '@/core/entities';
  */
 export const companyProfile: CompanyProfile = {
   name: { ar: 'لينكوم', en: 'Linkcom' },
-  phone: '+970590000000',
-  phoneDisplay: '+970 59 000 0000',
-  whatsapp: '970590000000', // international format, digits only
+  phone: '+966593239191',
+  phoneDisplay: '+966 59 323 9191',
+  whatsapp: '966593239191', // international format, digits only
   email: 'info@linkcom.ps',
-  address: { ar: 'فلسطين', en: 'Palestine' },
-  hours: { ar: 'السبت – الخميس، 9 ص – 6 م', en: 'Sat – Thu, 9 AM – 6 PM' },
+  address: { ar: 'المملكة العربية السعودية – الرياض – حي الروابي', en: 'Al Rawabi, Riyadh, Saudi Arabia' },
+  hours: { ar: 'السبت – الخميس، 8 ص – 5 م', en: 'Sat – Thu, 8 AM – 5 PM' },
   mapUrl: 'https://maps.google.com',
   socials: [
-    { icon: 'facebook', label: 'Facebook', url: 'https://facebook.com' },
-    { icon: 'instagram', label: 'Instagram', url: 'https://instagram.com' },
-    { icon: 'linkedin', label: 'LinkedIn', url: 'https://linkedin.com' },
-    { icon: 'x', label: 'X', url: 'https://x.com' },
-    { icon: 'tiktok', label: 'TikTok', url: 'https://tiktok.com' },
+    { icon: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61588973369179' },
+    { icon: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/linkcom_tech/' },
   ],
   foundedYear: 2024,
 };

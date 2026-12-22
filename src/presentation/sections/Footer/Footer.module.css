@@ -13,7 +13,7 @@
   width: 800px;
   height: 400px;
   transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(60, 254, 191, 0.12), transparent);
+  background: radial-gradient(closest-side, rgba(var(--c-brand-rgb), 0.12), transparent);
   pointer-events: none;
 }
 
@@ -56,8 +56,8 @@
 
 .socials a:hover {
   color: var(--c-on-brand);
-  background: var(--c-mint);
-  border-color: var(--c-mint);
+  background: var(--c-brand);
+  border-color: var(--c-brand);
 }
 
 .col h3 {
@@ -79,7 +79,7 @@
 }
 
 .col a:hover {
-  color: var(--c-mint);
+  color: var(--c-accent);
 }
 
 .contact li {
@@ -90,7 +90,7 @@
 
 .contact svg {
   flex-shrink: 0;
-  color: var(--c-mint);
+  color: var(--c-accent);
 }
 
 .bottom {

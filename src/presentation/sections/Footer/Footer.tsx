@@ -9,7 +9,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} data-theme="dark">
       <div className={styles.glow} aria-hidden="true" />
       <div className={styles.inner}>
         <div className={styles.brand}>

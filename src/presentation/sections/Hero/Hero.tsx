@@ -4,64 +4,60 @@ import { useLocale } from '@/presentation/providers/LocaleProvider';
 import { useInView } from '@/presentation/hooks/useInView';
 import { useCountUp } from '@/presentation/hooks/useCountUp';
 import { Button } from '@/presentation/components/ui/Button';
+import { SmartImage } from '@/presentation/components/ui/SmartImage';
 import { Icon } from '@/presentation/components/ui/Icon';
 import { cx } from '@/presentation/utils/cx';
 import styles from './Hero.module.css';
+
+const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 export function Hero() {
   const { content } = useLocale();
   const { hero } = content;
 
   return (
-    <section id="home" className={styles.hero}>
+    <section id="home" className={styles.hero} data-theme="dark">
       <div className={styles.backdrop} aria-hidden="true">
+        <SmartImage photo={hero.image} className={styles.photo} eager />
+        <div className={styles.overlay} />
         <div className={styles.grid} />
-        <div className={cx(styles.orb, styles.orbA)} />
-        <div className={cx(styles.orb, styles.orbB)} />
+        <div className={styles.glow} />
       </div>
 
       <div className={styles.inner}>
-        <div className={styles.copy}>
-          <span className={cx(styles.eyebrow, styles.enter)} style={{ '--d': '0ms' } as CSSProperties}>
-            <span className={styles.pulse} />
-            {hero.eyebrow}
-          </span>
+        <span className={cx(styles.eyebrow, styles.enter)} style={delay(0)}>
+          <span className={styles.pulse} />
+          {hero.eyebrow}
+        </span>
 
-          <h1 className={cx(styles.title, styles.enter)} style={{ '--d': '100ms' } as CSSProperties}>
-            {hero.titleStart} <span className="gradient-text">{hero.titleHighlight}</span> {hero.titleEnd}
-          </h1>
+        <h1 className={cx(styles.title, styles.enter)} style={delay(100)}>
+          {hero.titleStart} <span className="gradient-text">{hero.titleHighlight}</span> {hero.titleEnd}
+        </h1>
 
-          <p className={cx(styles.description, styles.enter)} style={{ '--d': '200ms' } as CSSProperties}>
-            {hero.description}
-          </p>
+        <p className={cx(styles.description, styles.enter)} style={delay(200)}>
+          {hero.description}
+        </p>
 
-          <div className={cx(styles.ctas, styles.enter)} style={{ '--d': '300ms' } as CSSProperties}>
-            <Button href="#contact" size="lg" icon="arrow">
-              {hero.primaryCta}
-            </Button>
-            <Button href="#services" size="lg" variant="ghost">
-              {hero.secondaryCta}
-            </Button>
-          </div>
+        <div className={cx(styles.ctas, styles.enter)} style={delay(300)}>
+          <Button href="#contact" size="lg" icon="arrow">
+            {hero.primaryCta}
+          </Button>
+          <Button href="#services" size="lg" variant="ghost">
+            {hero.secondaryCta}
+          </Button>
         </div>
 
-        <HeroVisual />
-      </div>
-
-      <div className={styles.inner}>
-        <ul className={cx(styles.stats, styles.enter)} style={{ '--d': '450ms' } as CSSProperties}>
+        <ul className={cx(styles.stats, styles.enter)} style={delay(450)}>
           {hero.stats.map((stat) => (
             <StatItem key={stat.label} stat={stat} />
           ))}
         </ul>
-      </div>
 
-      <a href="#about" className={styles.scroll} aria-label={content.common.scroll}>
-        <span className={styles.mouse}>
-          <span />
-        </span>
-        <span>{content.common.scroll}</span>
-      </a>
+        <a href="#about" className={cx(styles.scroll, styles.enter)} style={delay(600)}>
+          <span>{content.common.scroll}</span>
+          <Icon name="chevronUp" size={16} className={styles.scrollIcon} />
+        </a>
+      </div>
     </section>
   );
 }
@@ -72,56 +68,11 @@ function StatItem({ stat }: { stat: Stat }) {
   return (
     <li ref={ref} className={styles.stat}>
       <strong className={cx(styles.statValue, 'ltr-nums')}>
-        {stat.prefix}
-        {value}
-        {stat.suffix}
+        {stat.prefix && <span className={styles.affix}>{stat.prefix}</span>}
+        {value.toLocaleString('en-US')}
+        {stat.suffix && <span className={styles.affix}>{stat.suffix}</span>}
       </strong>
       <span className={styles.statLabel}>{stat.label}</span>
     </li>
-  );
-}
-
-function HeroVisual() {
-  const { content } = useLocale();
-  const positions = [styles.badgeTop, styles.badgeMid, styles.badgeBottom];
-
-  return (
-    <div className={styles.visual} aria-hidden="true">
-      <div className={styles.halo} />
-      <div className={cx(styles.ring, styles.ring1)}>
-        <span className={styles.satellite} />
-      </div>
-      <div className={cx(styles.ring, styles.ring2)}>
-        <span className={styles.satellite} />
-      </div>
-      <div className={cx(styles.ring, styles.ring3)} />
-
-      <div className={styles.core}>
-        <img src="/brand/mark-light.png" alt="" width={189} height={219} className={styles.mark} />
-      </div>
-
-      {content.hero.badges.map((badge, i) => (
-        <div key={badge.title} className={cx(styles.badge, positions[i])} style={{ '--i': i } as CSSProperties}>
-          <span className={styles.badgeIcon}>
-            <Icon name={badge.icon} size={20} />
-          </span>
-          <span className={styles.badgeText}>
-            <strong>{badge.title}</strong>
-            <small>{badge.caption}</small>
-          </span>
-        </div>
-      ))}
-
-      <div className={styles.codeCard}>
-        <span className={styles.dots}>
-          <i />
-          <i />
-          <i />
-        </span>
-        <code dir="ltr">
-          <b>const</b> growth = <em>linkcom</em>.build();
-        </code>
-      </div>
-    </div>
   );
 }

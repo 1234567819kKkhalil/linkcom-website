@@ -2,6 +2,7 @@ import { useLocale } from '@/presentation/providers/LocaleProvider';
 import { Header } from '@/presentation/sections/Header/Header';
 import { Hero } from '@/presentation/sections/Hero/Hero';
 import { TechMarquee } from '@/presentation/sections/TechMarquee/TechMarquee';
+import { Clients, Partners } from '@/presentation/sections/LogoWall/LogoWall';
 import { About } from '@/presentation/sections/About/About';
 import { Services } from '@/presentation/sections/Services/Services';
 import { Work } from '@/presentation/sections/Work/Work';
@@ -25,12 +26,14 @@ export function HomePage() {
       <main id="main" key={locale}>
         <Hero />
         <TechMarquee />
+        <Clients />
         <About />
         <Services />
         <Work />
         <Process />
         <Sectors />
         <WhyUs />
+        <Partners />
         <CtaBand />
         <Contact />
       </main>

@@ -12,7 +12,7 @@ export function CtaBand() {
     <section className={styles.section}>
       <Container>
         <Reveal variant="scale">
-          <div className={styles.band}>
+          <div className={styles.band} data-theme="dark">
             <img src="/brand/mark-light.png" alt="" aria-hidden="true" className={styles.watermark} width={189} height={219} />
             <div className={styles.copy}>
               <h2>{ctaBand.title}</h2>

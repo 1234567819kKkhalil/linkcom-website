@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
+import type { Theme } from '@/core/entities';
 import { useLocale } from '@/presentation/providers/LocaleProvider';
+import { useTheme } from '@/presentation/providers/ThemeProvider';
 import { useActiveSection, useLockBodyScroll, useScrollState } from '@/presentation/hooks/useScroll';
 import { Logo } from '@/presentation/components/ui/Logo';
 import { Button } from '@/presentation/components/ui/Button';
@@ -7,8 +9,26 @@ import { Icon } from '@/presentation/components/ui/Icon';
 import { cx } from '@/presentation/utils/cx';
 import styles from './Header.module.css';
 
+interface ThemeToggleProps {
+  theme: Theme;
+  onToggle: () => void;
+  labels: { themeToDark: string; themeToLight: string };
+  withLabel?: boolean;
+}
+
+function ThemeToggle({ theme, onToggle, labels, withLabel }: ThemeToggleProps) {
+  const label = theme === 'light' ? labels.themeToDark : labels.themeToLight;
+  return (
+    <button type="button" className={cx(styles.lang, !withLabel && styles.iconBtn)} onClick={onToggle} aria-label={label} title={label}>
+      <Icon name={theme === 'light' ? 'moon' : 'sun'} size={17} />
+      {withLabel && <span>{label}</span>}
+    </button>
+  );
+}
+
 export function Header() {
   const { content, company, locale, toggleLocale } = useLocale();
+  const { theme, toggleTheme } = useTheme();
   const { scrolled, progress } = useScrollState();
   const ids = useMemo(() => content.nav.map((n) => n.id), [content.nav]);
   const active = useActiveSection(ids);
@@ -26,7 +46,8 @@ export function Header() {
 
   return (
     <>
-    <header className={cx(styles.header, (scrolled || open) && styles.scrolled)}>
+    {/* Over the dark hero the bar stays dark; once scrolled it follows the page theme. */}
+    <header className={cx(styles.header, (scrolled || open) && styles.scrolled)} data-theme={scrolled || open ? theme : 'dark'}>
       <div className={styles.progress} style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       <div className={styles.inner}>
         <a href="#home" className={styles.brand} onClick={close}>
@@ -50,6 +71,7 @@ export function Header() {
         </nav>
 
         <div className={styles.actions}>
+          <ThemeToggle theme={theme} onToggle={toggleTheme} labels={content.common} />
           <button type="button" className={styles.lang} onClick={toggleLocale} lang={locale === 'ar' ? 'en' : 'ar'}>
             <Icon name="globe" size={17} />
             <span>{content.common.switchLanguage}</span>
@@ -87,10 +109,13 @@ export function Header() {
           <Button href="#contact" onClick={close} fullWidth size="lg" icon="arrow">
             {content.common.cta}
           </Button>
-          <button type="button" className={styles.lang} onClick={toggleLocale}>
-            <Icon name="globe" size={17} />
-            <span>{content.common.switchLanguage}</span>
-          </button>
+          <div className={styles.drawerRow}>
+            <button type="button" className={styles.lang} onClick={toggleLocale}>
+              <Icon name="globe" size={17} />
+              <span>{content.common.switchLanguage}</span>
+            </button>
+            <ThemeToggle theme={theme} onToggle={toggleTheme} labels={content.common} withLabel />
+          </div>
         </div>
       </div>
     </>

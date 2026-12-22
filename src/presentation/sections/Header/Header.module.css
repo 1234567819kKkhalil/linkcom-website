@@ -1,4 +1,5 @@
 .header {
+  color: var(--c-text);
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
@@ -10,7 +11,7 @@
 }
 
 .scrolled {
-  background: rgba(4, 13, 23, 0.72);
+  background: var(--c-glass);
   backdrop-filter: saturate(160%) blur(18px);
   -webkit-backdrop-filter: saturate(160%) blur(18px);
   border-bottom-color: var(--c-border);
@@ -22,7 +23,7 @@
   height: 2px;
   background: var(--g-brand);
   transform-origin: var(--progress-origin, left);
-  box-shadow: 0 0 12px rgba(60, 254, 191, 0.6);
+  box-shadow: 0 0 12px rgba(var(--c-brand-rgb), 0.6);
 }
 :global(html[dir='rtl']) .progress {
   transform-origin: right;
@@ -56,7 +57,7 @@
   padding: 0.3rem;
   border-radius: var(--r-full);
   border: 1px solid var(--c-border);
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--c-tint-1);
 }
 
 .link {
@@ -77,7 +78,7 @@
 
 .link.active {
   color: var(--c-on-brand);
-  background: var(--c-mint);
+  background: var(--c-brand);
   font-weight: 500;
 }
 
@@ -98,8 +99,22 @@
   transition: color var(--t-fast), background-color var(--t-fast);
 }
 .lang:hover {
-  color: var(--c-mint);
-  background: rgba(60, 254, 191, 0.08);
+  color: var(--c-accent);
+  background: rgba(var(--c-brand-rgb), 0.08);
+}
+
+.iconBtn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  justify-content: center;
+}
+
+.drawerRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
 .burger {
@@ -110,7 +125,7 @@
   align-items: center;
   justify-content: center;
   border: 1px solid var(--c-border);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--c-tint-2);
 }
 
 /* Mobile drawer */
@@ -122,7 +137,7 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 1.5rem var(--gutter) 2rem;
-  background: rgba(4, 13, 23, 0.97);
+  background: var(--c-drawer);
   backdrop-filter: blur(20px);
   opacity: 0;
   visibility: hidden;
@@ -174,7 +189,7 @@
 }
 
 .drawer li a.active {
-  color: var(--c-mint);
+  color: var(--c-accent);
 }
 
 .drawerFooter {
@@ -193,7 +208,7 @@
 @media (max-width: 1040px) {
   .nav,
   .cta,
-  .actions > .lang {
+  .actions > .lang:not(.iconBtn) {
     display: none;
   }
   .burger {

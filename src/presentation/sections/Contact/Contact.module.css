@@ -31,7 +31,7 @@
 }
 
 a.infoItem:hover {
-  border-color: rgba(60, 254, 191, 0.35);
+  border-color: rgba(var(--c-brand-rgb), 0.35);
   background: var(--c-surface-hover);
 }
 
@@ -42,8 +42,8 @@ a.infoItem:hover {
   width: 46px;
   height: 46px;
   border-radius: 14px;
-  background: rgba(60, 254, 191, 0.1);
-  color: var(--c-mint);
+  background: rgba(var(--c-brand-rgb), 0.1);
+  color: var(--c-accent);
 }
 
 .infoText {
@@ -104,8 +104,8 @@ a.infoItem:hover {
 }
 .socials a:hover {
   color: var(--c-on-brand);
-  background: var(--c-mint);
-  border-color: var(--c-mint);
+  background: var(--c-brand);
+  border-color: var(--c-brand);
   transform: translateY(-3px);
 }
 
@@ -123,8 +123,8 @@ a.infoItem:hover {
   border-radius: var(--r-lg);
   border: 1px solid var(--c-border);
   background:
-    radial-gradient(80% 60% at 100% 0%, rgba(60, 254, 191, 0.08), transparent 60%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+    radial-gradient(80% 60% at 100% 0%, rgba(var(--c-brand-rgb), 0.08), transparent 60%),
+    var(--c-card);
   box-shadow: var(--shadow-card);
 }
 
@@ -153,7 +153,7 @@ a.infoItem:hover {
   padding: 0.85rem 1rem;
   border-radius: 12px;
   border: 1px solid var(--c-border);
-  background: rgba(4, 13, 23, 0.6);
+  background: var(--c-input);
   color: var(--c-text);
   font-size: var(--fs-sm);
   transition:
@@ -196,9 +196,9 @@ a.infoItem:hover {
 .field select:focus,
 .field textarea:focus {
   outline: none;
-  border-color: var(--c-mint);
-  background: rgba(4, 13, 23, 0.85);
-  box-shadow: 0 0 0 4px rgba(60, 254, 191, 0.12);
+  border-color: var(--c-brand);
+  background: var(--c-input-focus);
+  box-shadow: 0 0 0 4px rgba(var(--c-brand-rgb), 0.12);
 }
 
 .invalid input,
@@ -218,7 +218,7 @@ a.infoItem:hover {
 }
 
 .success {
-  color: var(--c-mint);
+  color: var(--c-accent);
 }
 
 @media (max-width: 920px) {

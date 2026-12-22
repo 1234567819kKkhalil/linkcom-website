@@ -43,9 +43,9 @@
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  color: var(--c-mint);
-  background: rgba(60, 254, 191, 0.08);
-  border: 1px solid rgba(60, 254, 191, 0.22);
+  color: var(--c-accent);
+  background: rgba(var(--c-brand-rgb), 0.08);
+  border: 1px solid rgba(var(--c-brand-rgb), 0.22);
   transition: transform var(--t-med) var(--ease-out);
 }
 

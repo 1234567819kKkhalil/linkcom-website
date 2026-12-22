@@ -47,7 +47,7 @@
   background: var(--g-brand);
   color: var(--c-on-brand);
   font-weight: 600;
-  box-shadow: 0 10px 30px -10px rgba(60, 254, 191, 0.55);
+  box-shadow: 0 10px 30px -10px rgba(var(--c-brand-rgb), 0.55);
 }
 .primary::after {
   content: '';
@@ -60,7 +60,7 @@
 }
 .primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 40px -12px rgba(60, 254, 191, 0.7);
+  box-shadow: 0 18px 40px -12px rgba(var(--c-brand-rgb), 0.7);
 }
 .primary:hover::after {
   transform: translateX(120%);
@@ -68,24 +68,24 @@
 
 /* Ghost — glass */
 .ghost {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--c-tint-2);
   border: 1px solid var(--c-border);
   color: var(--c-text);
   backdrop-filter: blur(10px);
 }
 .ghost:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(60, 254, 191, 0.4);
+  background: var(--c-tint-3);
+  border-color: rgba(var(--c-brand-rgb), 0.4);
   transform: translateY(-2px);
 }
 
 /* Outline */
 .outline {
-  border: 1px solid rgba(60, 254, 191, 0.45);
-  color: var(--c-mint);
+  border: 1px solid rgba(var(--c-brand-rgb), 0.45);
+  color: var(--c-accent);
 }
 .outline:hover {
-  background: rgba(60, 254, 191, 0.1);
+  background: rgba(var(--c-brand-rgb), 0.1);
 }
 
 .btn:hover .icon {

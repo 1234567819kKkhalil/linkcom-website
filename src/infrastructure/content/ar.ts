@@ -1,6 +1,7 @@
 import type { SiteContent } from '@/core/entities';
 import { photos } from './media';
 import { getProjects } from './projects';
+import { clientLogos, partnerLogos } from './logos';
 
 export const ar: SiteContent = {
   locale: 'ar',
@@ -27,6 +28,8 @@ export const ar: SiteContent = {
     openMenu: 'فتح القائمة',
     closeMenu: 'إغلاق القائمة',
     whatsapp: 'تواصل عبر واتساب',
+    themeToDark: 'الوضع الداكن',
+    themeToLight: 'الوضع الفاتح',
     skipToContent: 'تخطَّ إلى المحتوى',
   },
   hero: {
@@ -39,16 +42,12 @@ export const ar: SiteContent = {
     primaryCta: 'ناقش مشروعك',
     secondaryCta: 'استكشف خدماتنا',
     stats: [
-      { value: 5, label: 'خدمات رقمية متكاملة' },
-      { value: 15, prefix: '+', label: 'تقنية حديثة نعمل بها' },
-      { value: 100, suffix: '%', label: 'كود مخصص لمشروعك' },
+      { value: 3000, suffix: '+', label: 'مشروع منفذ' },
+      { value: 2500, suffix: '+', label: 'عميل وشريك نجاح' },
+      { value: 60, prefix: '+', suffix: 'B', label: 'سطر برمجي' },
       { value: 24, suffix: '/7', label: 'دعم فني ومتابعة' },
     ],
-    badges: [
-      { icon: 'smartphone', title: 'تطبيقات جوال', caption: 'iOS & Android' },
-      { icon: 'layers', title: 'أنظمة ERP', caption: 'إدارة متكاملة' },
-      { icon: 'trending', title: 'نمو رقمي', caption: 'تسويق بنتائج' },
-    ],
+    image: { src: photos.hero, alt: 'رواد أعمال سعوديون في اجتماع عمل داخل مكتب حديث' },
   },
   tech: {
     title: 'نعمل بأحدث التقنيات العالمية',
@@ -72,9 +71,11 @@ export const ar: SiteContent = {
   },
   about: {
     eyebrow: 'من نحن',
-    title: 'نحوّل أفكارك إلى منتجات رقمية تنمو معك',
+    title: 'نحوّل احتياجات الأعمال إلى حلول رقمية',
     description:
       'لينكوم شركة تقنية تجمع بين الإبداع والهندسة. فريقنا من المصممين والمطورين والمسوقين يعمل كشريك حقيقي لعملائه، يفهم احتياجات العمل أولًا، ثم يبني الحل التقني المناسب ويتابع نجاحه بعد الإطلاق.',
+    secondary: 'نبني تطبيقات الجوال والمواقع وأنظمة ERP، وندير حضور علامتك على السوشيال ميديا وحملاتك التسويقية — كل ذلك تحت سقف واحد.',
+    quote: 'نفهم العمل أولًا، ثم نصمّم الحل ونطوّره ونتابع نجاحه.',
     highlights: [
       'حلول مصممة خصيصًا وليست قوالب جاهزة',
       'فريق متكامل تحت سقف واحد: تصميم، برمجة، تسويق',
@@ -82,7 +83,7 @@ export const ar: SiteContent = {
       'دعم فني وتطوير مستمر بعد التسليم',
     ],
     foundedLabel: 'انطلاقتنا',
-    image: { src: photos.office, alt: 'فريق عمل في مكتب حديث' },
+    image: { src: photos.about, alt: 'فريق عمل سعودي في اجتماع داخل مكتب حديث' },
     pillars: [
       {
         icon: 'eye',
@@ -92,12 +93,14 @@ export const ar: SiteContent = {
       {
         icon: 'target',
         title: 'رسالتنا',
-        description: 'تمكين الأعمال من النمو عبر منتجات رقمية ذكية، سهلة الاستخدام، وقابلة للتوسع.',
+        description: 'تمكين الشركات والمؤسسات من النمو عبر منتجات رقمية ذكية وسهلة الاستخدام وقابلة للتوسع، نبنيها بمعايير عالمية لتخدم أهدافها التجارية مباشرة.',
+        points: ['حلول مصممة حول احتياج كل عميل', 'تقنيات حديثة قابلة للتطوير والتوسع', 'شراكة مستمرة بعد الإطلاق'],
       },
       {
         icon: 'heart',
         title: 'قيمنا',
-        description: 'الجودة، الالتزام بالمواعيد، الشفافية، والشغف بالتفاصيل في كل سطر كود وكل تصميم.',
+        description: 'قيم واضحة نلتزم بها في كل مشروع، من أول اجتماع حتى آخر سطر كود.',
+        points: ['الجودة', 'الالتزام بالمواعيد', 'الشفافية', 'الابتكار', 'الشغف بالتفاصيل', 'العميل أولًا'],
       },
     ],
   },
@@ -163,11 +166,23 @@ export const ar: SiteContent = {
       features: 'أبرز المزايا',
       tech: 'التقنيات المستخدمة',
       visit: 'زيارة الموقع',
+      gallery: 'لقطات من المشروع',
+      about: 'عن المشروع',
+      openImage: 'عرض الصورة',
       downloadOn: 'حمّله من',
       getItOn: 'احصل عليه من',
       empty: 'لا توجد مشاريع في هذا التصنيف حاليًا.',
     },
     items: getProjects('ar'),
+  },
+  clients: {
+    eyebrow: 'عملاؤنا',
+    title: 'شركات وجهات وثقت بحلول لينكوم التقنية',
+    items: clientLogos,
+  },
+  partners: {
+    title: 'شركاؤنا',
+    items: partnerLogos,
   },
   process: {
     eyebrow: 'آلية العمل',

@@ -4,6 +4,11 @@
   box-sizing: border-box;
 }
 
+/* Every theme scope (the page, or a dark section inside a light page) sets its own text colour. */
+[data-theme] {
+  color: var(--c-text);
+}
+
 html[dir='rtl'] {
   --dir-flip: -1;
 }
@@ -88,12 +93,12 @@ ul {
 }
 
 ::selection {
-  background: rgba(60, 254, 191, 0.3);
+  background: var(--c-teal);
   color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--c-mint);
+  outline: 2px solid var(--c-brand);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -143,7 +148,7 @@ ul {
   z-index: 1000;
   padding: 0.75rem 1.25rem;
   border-radius: var(--r-sm);
-  background: var(--c-mint);
+  background: var(--c-brand);
   color: var(--c-on-brand);
   font-weight: 600;
   transition: top var(--t-fast);

@@ -6,6 +6,7 @@
 
 export type Locale = 'ar' | 'en';
 export type Direction = 'rtl' | 'ltr';
+export type Theme = 'light' | 'dark';
 
 /** Keys of the icon set. Kept in the domain so content can reference icons without importing UI. */
 export type IconName =
@@ -49,9 +50,21 @@ export type IconName =
   | 'close'
   | 'chevronUp'
   | 'globe'
+  | 'sun'
+  | 'moon'
   | 'send';
 
-export type SectionId = 'home' | 'about' | 'services' | 'work' | 'process' | 'sectors' | 'why' | 'contact';
+export type SectionId =
+  | 'home'
+  | 'clients'
+  | 'about'
+  | 'services'
+  | 'work'
+  | 'process'
+  | 'sectors'
+  | 'why'
+  | 'partners'
+  | 'contact';
 
 /** A photo with localized alt text. `src` may be a local path or a remote URL. */
 export interface Photo {
@@ -81,12 +94,32 @@ export interface TechItem {
   readonly label: string;
 }
 
+/** A client or partner logo shown in a logo wall. */
+export interface BrandLogo {
+  readonly name: string;
+  /** Path under /public, e.g. '/clients/acme.png' (transparent PNG or SVG works best). */
+  readonly logo: string;
+  readonly url?: string;
+}
+
 export type ProjectType = 'app' | 'web' | 'system';
 
 export interface ProjectLinks {
   readonly appStore?: string;
   readonly googlePlay?: string;
   readonly website?: string;
+}
+
+/** A titled feature card in the project details. */
+export interface ProjectHighlight {
+  readonly title: string;
+  readonly description: string;
+}
+
+/** A titled group of bullet points in the long project description. */
+export interface ProjectSection {
+  readonly title: string;
+  readonly bullets: readonly string[];
 }
 
 export interface Project {
@@ -98,7 +131,14 @@ export interface Project {
   readonly summary: string;
   readonly description: string;
   readonly cover: Photo;
+  /** Screenshots shown in the details gallery. */
+  readonly gallery: readonly Photo[];
+  /** Short feature list (used when no highlights are given). */
   readonly features: readonly string[];
+  readonly highlights?: readonly ProjectHighlight[];
+  readonly sections?: readonly ProjectSection[];
+  /** Closing line shown at the end of the description. */
+  readonly closing?: string;
   readonly tech: readonly TechId[];
   readonly links: ProjectLinks;
   readonly year: number;
@@ -137,6 +177,8 @@ export interface Pillar {
   readonly icon: IconName;
   readonly title: string;
   readonly description: string;
+  /** Optional bullet points / value chips. */
+  readonly points?: readonly string[];
 }
 
 export interface Sector {
@@ -144,12 +186,6 @@ export interface Sector {
   readonly title: string;
   readonly description: string;
   readonly tags: readonly string[];
-}
-
-export interface FloatingBadge {
-  readonly icon: IconName;
-  readonly title: string;
-  readonly caption: string;
 }
 
 /** Text content of the whole site for one locale. */
@@ -167,6 +203,8 @@ export interface SiteContent {
     readonly closeMenu: string;
     readonly whatsapp: string;
     readonly skipToContent: string;
+    readonly themeToDark: string;
+    readonly themeToLight: string;
   };
   readonly hero: {
     readonly eyebrow: string;
@@ -177,13 +215,15 @@ export interface SiteContent {
     readonly primaryCta: string;
     readonly secondaryCta: string;
     readonly stats: readonly Stat[];
-    readonly badges: readonly FloatingBadge[];
+    readonly image: Photo;
   };
   readonly tech: { readonly title: string; readonly items: readonly TechItem[] };
   readonly about: {
     readonly eyebrow: string;
     readonly title: string;
     readonly description: string;
+    readonly secondary: string;
+    readonly quote: string;
     readonly highlights: readonly string[];
     readonly foundedLabel: string;
     readonly image: Photo;
@@ -211,10 +251,22 @@ export interface SiteContent {
       readonly tech: string;
       readonly visit: string;
       readonly downloadOn: string;
+      readonly gallery: string;
+      readonly about: string;
+      readonly openImage: string;
       readonly getItOn: string;
       readonly empty: string;
     };
     readonly items: readonly Project[];
+  };
+  readonly clients: {
+    readonly eyebrow: string;
+    readonly title: string;
+    readonly items: readonly BrandLogo[];
+  };
+  readonly partners: {
+    readonly title: string;
+    readonly items: readonly BrandLogo[];
   };
   readonly process: {
     readonly eyebrow: string;

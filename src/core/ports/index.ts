@@ -1,4 +1,4 @@
-import type { CompanyProfile, ContactRequest, Locale, SiteContent } from '../entities';
+import type { CompanyProfile, ContactRequest, Locale, SiteContent, Theme } from '../entities';
 
 /**
  * Ports (interfaces) — the domain declares what it needs; infrastructure provides it.
@@ -18,4 +18,6 @@ export interface ContactGateway {
 export interface PreferenceStore {
   getLocale(): Locale | null;
   setLocale(locale: Locale): void;
+  getTheme(): Theme | null;
+  setTheme(theme: Theme): void;
 }

@@ -3,7 +3,7 @@
   display: block;
   overflow: hidden;
   background:
-    radial-gradient(70% 80% at 80% 10%, rgba(60, 254, 191, 0.22), transparent 60%),
+    radial-gradient(70% 80% at 80% 10%, rgba(var(--c-brand-rgb), 0.22), transparent 60%),
     linear-gradient(140deg, #0b2a3a 0%, #0a1d2f 55%, #071624 100%);
 }
 
@@ -11,7 +11,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%);
+  background: linear-gradient(100deg, transparent 30%, var(--c-tint-2) 50%, transparent 70%);
   animation: shimmer 1.4s linear infinite;
 }
 
